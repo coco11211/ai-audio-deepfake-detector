@@ -1,0 +1,149 @@
+.file-upload-container {
+  margin: 2rem 0;
+}
+
+.dropzone {
+  border: 3px dashed #475569;
+  border-radius: 16px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.dropzone::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.dropzone:hover::before {
+  opacity: 0.05;
+}
+
+.dropzone.active {
+  border-color: #3b82f6;
+  background: linear-gradient(135deg, #1e3a5f 0%, #1e293b 100%);
+  transform: scale(1.02);
+}
+
+.dropzone.active::before {
+  opacity: 0.1;
+}
+
+.dropzone.has-file {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+}
+
+.dropzone.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dropzone-content {
+  position: relative;
+  z-index: 1;
+}
+
+.file-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  animation: bounce 2s infinite;
+}
+
+.file-icon.active {
+  animation: bounce 0.5s infinite;
+}
+
+.file-icon.success {
+  color: #10b981;
+  animation: none;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.dropzone h3 {
+  font-size: 1.5rem;
+  color: #e2e8f0;
+  margin-bottom: 0.5rem;
+}
+
+.file-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #10b981;
+  margin: 0.5rem 0;
+}
+
+.file-size {
+  font-size: 1rem;
+  color: #94a3b8;
+  margin: 0.25rem 0;
+}
+
+.hint {
+  color: #94a3b8;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.supported-formats {
+  color: #64748b;
+  font-size: 0.875rem;
+  margin-top: 1rem;
+}
+
+.browse-btn {
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+.browse-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(59, 130, 246, 0.4);
+}
+
+.browse-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .dropzone {
+    padding: 2rem 1rem;
+  }
+
+  .file-icon {
+    font-size: 3rem;
+  }
+
+  .dropzone h3 {
+    font-size: 1.25rem;
+  }
+}
